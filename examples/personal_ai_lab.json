@@ -1,0 +1,20 @@
+{
+  "today": "2026-01-15", "budget_minutes": 50,
+  "skills": ["Python", "Ansible", "Terraform"],
+  "jobs": [
+    {"id":"job-001","title":"Fictional Platform Engineer","posted":"2026-01-14","skills":["Python","Terraform","Kubernetes"],"eligibility":"unknown"},
+    {"id":"job-002","title":"Fictional Automation Engineer","posted":"2026-01-15","skills":["Python","Ansible"],"eligibility":"confirmed"},
+    {"id":"job-003","title":"Fictional Older Role","posted":"2026-01-01","skills":["Python"],"eligibility":"confirmed"}
+  ],
+  "tasks":[
+    {"id":"T1","title":"Review automation test","status":"pending","priority":1,"due":"2026-01-15","minutes":25},
+    {"id":"T2","title":"Study container basics","status":"pending","priority":2,"due":"2026-01-16","minutes":30},
+    {"id":"T3","title":"Prepare mock interview","status":"pending","priority":3,"due":"2026-01-17","minutes":20}
+  ],
+  "events":[{"host":"lab-web-01.example.com","event":"disk_full"},{"host":"lab-web-01.example.com","event":"disk_full"},{"host":"lab-api-02.example.com","event":"certificate_expiring"}],
+  "notes":[{"id":"N1","title":"TLS validation","body":"Validate TLS certificates before connecting to an authorized personal lab."},{"id":"N2","title":"Git review","body":"Review proposed code and pass tests before merging a branch."}],
+  "question":"How to validate TLS certificates?",
+  "practice":{"topic":"automation","answer":"Test idempotent behavior and request approval before changing systems."},
+  "interviews":[{"topic":"Automation safety","status":"Practice planned"}],
+  "gates":{"inventory_valid":true,"network_ready":true,"approval_recorded":false}
+}

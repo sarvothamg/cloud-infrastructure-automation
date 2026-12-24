@@ -1,0 +1,29 @@
+id: fictional_migration_review
+namespace: personal.lab
+description: Offline evidence-gate orchestration. No migration or external infrastructure.
+inputs:
+  - id: inventory_valid
+    type: BOOLEAN
+    defaults: false
+  - id: network_ready
+    type: BOOLEAN
+    defaults: false
+  - id: approval_recorded
+    type: BOOLEAN
+    defaults: false
+tasks:
+  - id: inventory_gate
+    type: io.kestra.plugin.core.execution.Fail
+    condition: "{{ inputs.inventory_valid == false }}"
+    errorMessage: "Fictional inventory evidence is missing or invalid."
+  - id: network_gate
+    type: io.kestra.plugin.core.execution.Fail
+    condition: "{{ inputs.network_ready == false }}"
+    errorMessage: "Fictional network evidence is not ready."
+  - id: approval_gate
+    type: io.kestra.plugin.core.execution.Fail
+    condition: "{{ inputs.approval_recorded == false }}"
+    errorMessage: "Fictional approval evidence is missing."
+  - id: final_review
+    type: io.kestra.plugin.core.log.Log
+    message: "READY_FOR_REVIEW: simulated evidence passed. No migration is executed."
