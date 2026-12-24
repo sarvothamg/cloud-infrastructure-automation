@@ -4,6 +4,10 @@ Cloud infrastructure automation examples using Terraform, Ansible, Python, AWS, 
 
 This repository demonstrates Infrastructure as Code (IaC), cloud provisioning, configuration management, and automation practices.
 
+> **Offline personal lab only:** Uses non-overlapping private CIDRs (`10.10.0.0/16` AWS, `10.20.0.0/16` Azure) and RFC 5737 documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). No live cloud accounts, credentials, or deployments are used.
+
+See [docs/architecture.md](docs/architecture.md) for the multi-cloud Mermaid architecture diagram and offline validation pipeline (Terraform `fmt`/`validate`, Python policy-as-code checks in `policy_check/`, and localhost Ansible compliance playbooks under `ansible/`).
+
 ## Technologies
 
 - Terraform
@@ -21,7 +25,6 @@ This repository demonstrates Infrastructure as Code (IaC), cloud provisioning, c
 - Configuration Management
 - Automation Scripts
 
-
 ## Featured project: Offline Multi-cloud Network Planning Lab
 
 - [Python lab and usage](python/README.md)
@@ -32,4 +35,4 @@ Run `python -m unittest discover -s tests -v` from the repository root. The plan
 
 ## Terraform examples and safety
 
-The AWS and Azure directories are separate introductory network skeletons, not complete live cloud deployments. They use overlapping private CIDRs, so do not connect them without replanning. The AWS subnet named public has no internet gateway or public route; Azure NSG is not associated with a subnet. The original security group rules are permissive examples, not recommended defaults for live environments. Do not apply these examples without review, narrower access controls, personal lab authorization, and cost controls. CI uses `terraform init -backend=false` and `terraform validate` only; it does not run plan or apply. Ansible sections remain placeholders.
+The AWS and Azure directories are separate introductory network skeletons, not complete live cloud deployments. They use non-overlapping private CIDRs, restricted security rules, a private AWS subnet, and an Azure subnet associated with its NSG. The localhost Ansible playbooks validate fictional lab assumptions. CI uses Terraform formatting, initialization without a backend, validation, Python tests and offline Ansible checks; it never runs Terraform plan or apply or connects to cloud accounts. Do not apply these examples to live infrastructure without an authorized personal lab, independent review and cost controls.

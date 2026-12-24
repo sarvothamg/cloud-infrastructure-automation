@@ -1,11 +1,8 @@
-# AWS Ansible Automation
+# AWS Ansible Automation (Offline Lab)
 
-Ansible examples for managing AWS workloads.
+Contains [validate_aws_lab.yml](validate_aws_lab.yml), an offline compliance playbook that runs locally (`connection: local`) with no AWS credentials or API calls to verify fictional lab tagging and CIDR conventions.
 
-## Covered Areas
-
-- EC2 Configuration
-- Linux Server Automation
-- Package Management
-- Application Configuration
-- System Administration
+```bash
+ansible-playbook ansible/aws/validate_aws_lab.yml --syntax-check
+ansible-playbook ansible/aws/validate_aws_lab.yml
+```
