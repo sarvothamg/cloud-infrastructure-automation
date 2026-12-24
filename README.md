@@ -36,3 +36,7 @@ Run `python -m unittest discover -s tests -v` from the repository root. The plan
 ## Terraform examples and safety
 
 The AWS and Azure directories are separate introductory network skeletons, not complete live cloud deployments. They use non-overlapping private CIDRs, restricted security rules, a private AWS subnet, and an Azure subnet associated with its NSG. The localhost Ansible playbooks validate fictional lab assumptions. CI uses Terraform formatting, initialization without a backend, validation, Python tests and offline Ansible checks; it never runs Terraform plan or apply or connects to cloud accounts. Do not apply these examples to live infrastructure without an authorized personal lab, independent review and cost controls.
+
+## Personal automation and AI workflow labs
+
+[Seven offline lab prototypes](personal_ai_labs/README.md): job ranking, infrastructure triage, personal planning, SQLite retrieval, interview practice, a static job dashboard, and a fail-closed [Kestra workflow example](kestra/migration_review.yml). They use synthetic data, no live accounts or models. The Kestra flow requires separate runtime validation.
