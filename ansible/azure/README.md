@@ -1,11 +1,8 @@
-# Azure Ansible Automation
+# Azure Ansible Automation (Offline Lab)
 
-Ansible examples for managing Azure workloads.
+Contains [validate_azure_lab.yml](validate_azure_lab.yml), an offline compliance playbook that runs locally (`connection: local`) with no Azure credentials or API calls to verify fictional lab tagging and CIDR conventions.
 
-## Covered Areas
-
-- Azure VM Configuration
-- Linux Server Automation
-- Windows Server Automation
-- Package Management
-- System Configuration
+```bash
+ansible-playbook ansible/azure/validate_azure_lab.yml --syntax-check
+ansible-playbook ansible/azure/validate_azure_lab.yml
+```

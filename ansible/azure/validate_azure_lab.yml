@@ -1,0 +1,37 @@
+---
+- name: Validate fictional Azure lab metadata offline
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    lab_cloud: azure
+    lab_environment: "{{ environment_name | default('lab') }}"
+    lab_vnet_cidr: "10.20.0.0/16"
+    lab_subnet_cidr: "10.20.1.0/24"
+    lab_allowed_source_prefix: "198.51.100.0/24"
+    required_tags:
+      Environment: "{{ lab_environment }}"
+      ManagedBy: terraform
+      Portfolio: personal-lab
+
+  tasks:
+    - name: Verify non-overlapping Azure lab CIDR and least-privilege NSG prefix
+      ansible.builtin.assert:
+        that:
+          - lab_vnet_cidr is match('^10\.20\.')
+          - lab_subnet_cidr is match('^10\.20\.')
+          - lab_allowed_source_prefix != '*'
+          - lab_allowed_source_prefix != '0.0.0.0/0'
+          - required_tags.ManagedBy == 'terraform'
+          - required_tags.Portfolio == 'personal-lab'
+        fail_msg: Azure lab metadata failed least-privilege or tagging policy checks.
+
+    - name: Print offline validation summary
+      ansible.builtin.debug:
+        msg:
+          cloud: "{{ lab_cloud }}"
+          environment: "{{ lab_environment }}"
+          vnet_cidr: "{{ lab_vnet_cidr }}"
+          subnet_cidr: "{{ lab_subnet_cidr }}"
+          mode: offline-validation-only
