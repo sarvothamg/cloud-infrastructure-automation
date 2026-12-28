@@ -2,15 +2,15 @@
 
 Seven distinct demos with one synthetic fixture and reproducible output. No live job applications, accounts, employer data, cloud deployment, or LLM fees. The scoring and planning engines are deterministic; the retrieval demo is extractive, not a hosted generative model.
 
-| Project | Implemented capability |
-|---|---|
-| AI Job Alert | Rank supplied postings by skills, recency and eligibility status; identify gaps |
-| Infrastructure Operations Advisor | Deduplicate fictional alerts and produce prioritized read-only recommendations |
-| Personal AI Assistant | Time-budgeted daily planning of supplied pending tasks |
-| Secondary Brain | SQLite-backed lexical retrieval with source IDs and no-evidence fallback |
-| Interview Practice | Mock question bank and transparent keyword rubric (not live interview assistance) |
-| Job & Interview Dashboard | Escaped, portable HTML dashboard and JSON evidence |
-| Kestra Orchestration | Fail-closed Python dry run plus a declarative fail-closed Kestra workflow template |
+| Project | Implemented capability | Standalone repository |
+|---|---|---|
+| AI Job Alert | Rank supplied postings by skills, recency and eligibility status; identify gaps | [ai-job-alert-agent](https://github.com/sarvothamg/ai-job-alert-agent) |
+| Infrastructure Operations Advisor | Deduplicate fictional alerts and produce prioritized read-only recommendations | [ai-infra-ops-agent](https://github.com/sarvothamg/ai-infra-ops-agent) |
+| Personal AI Assistant | Time-budgeted daily planning of supplied pending tasks | [personal-ai-assistant](https://github.com/sarvothamg/personal-ai-assistant) |
+| Secondary Brain | SQLite-backed lexical retrieval with source IDs and no-evidence fallback | [rag-secondary-brain](https://github.com/sarvothamg/rag-secondary-brain) |
+| Interview Practice | Mock question bank and transparent keyword rubric (not live interview assistance) | [ai-interview-practice](https://github.com/sarvothamg/ai-interview-practice) |
+| Job & Interview Dashboard | Escaped, portable HTML dashboard and JSON evidence | [job-interview-dashboard](https://github.com/sarvothamg/job-interview-dashboard) |
+| Kestra Orchestration | Fail-closed Python dry run plus a declarative fail-closed Kestra workflow template | [kestra-orchestration](https://github.com/sarvothamg/kestra-orchestration) |
 
 ## Run locally
 
